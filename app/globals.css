@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 20 14% 4%;
+    --background-2: 24 18% 6%;
+    --foreground: 40 40% 96%;
+    --card: 24 14% 7%;
+    --card-foreground: 40 40% 96%;
+    --popover: 24 14% 7%;
+    --popover-foreground: 40 40% 96%;
+    --primary: 24 95% 56%;
+    --primary-foreground: 20 14% 4%;
+    --secondary: 24 14% 12%;
+    --secondary-foreground: 40 40% 96%;
+    --muted: 24 12% 14%;
+    --muted-foreground: 30 12% 62%;
+    --accent: 24 95% 56%;
+    --accent-foreground: 20 14% 4%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 40 40% 96%;
+    --border: 24 14% 16%;
+    --input: 24 14% 14%;
+    --ring: 24 95% 56%;
+    --radius: 0.75rem;
+
+    --ember-50: 30 100% 96%;
+    --ember-100: 28 100% 90%;
+    --ember-200: 27 100% 82%;
+    --ember-300: 26 100% 72%;
+    --ember-400: 25 100% 62%;
+    --ember-500: 24 95% 56%;
+    --ember-600: 22 92% 50%;
+    --ember-700: 20 86% 44%;
+    --ember-800: 19 77% 38%;
+    --ember-900: 18 67% 32%;
+    --ember-950: 16 64% 22%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+    background-color: hsl(var(--background));
+    background-image:
+      radial-gradient(60rem 60rem at 80% -10%, hsla(24, 95%, 56%, 0.10), transparent 60%),
+      radial-gradient(50rem 50rem at -10% 10%, hsla(22, 92%, 50%, 0.08), transparent 55%),
+      radial-gradient(40rem 40rem at 50% 120%, hsla(20, 86%, 44%, 0.10), transparent 60%);
+    background-attachment: fixed;
+  }
+  ::selection {
+    background: hsl(var(--ember-500) / 0.35);
+    color: hsl(var(--foreground));
+  }
+}
+
+@layer components {
+  .glass {
+    background: linear-gradient(
+      135deg,
+      hsl(24 14% 10% / 0.6),
+      hsl(24 14% 6% / 0.4)
+    );
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid hsl(24 14% 18% / 0.8);
+  }
+  .glass-strong {
+    background: linear-gradient(
+      135deg,
+      hsl(24 14% 12% / 0.85),
+      hsl(24 14% 7% / 0.7)
+    );
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    border: 1px solid hsl(24 14% 20% / 0.9);
+  }
+  .ember-text {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--ember-300)),
+      hsl(var(--ember-500)) 45%,
+      hsl(var(--ember-600))
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .ember-border {
+    border: 1px solid transparent;
+    background:
+      linear-gradient(hsl(var(--card)), hsl(var(--card))) padding-box,
+      linear-gradient(135deg, hsl(var(--ember-400) / 0.6), hsl(var(--ember-700) / 0.2), transparent) border-box;
+  }
+  .glow-ember {
+    box-shadow:
+      0 0 0 1px hsl(var(--ember-500) / 0.15),
+      0 8px 40px -8px hsl(var(--ember-500) / 0.35),
+      0 0 80px -20px hsl(var(--ember-600) / 0.25);
+  }
+  .grid-bg {
+    background-image:
+      linear-gradient(hsl(24 14% 16% / 0.4) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(24 14% 16% / 0.4) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 30%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 30%, transparent 75%);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(24 14% 20%);
+  border-radius: 999px;
+  border: 2px solid hsl(var(--background));
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--ember-700));
+}
